@@ -1,0 +1,78 @@
+===== SHOW VLAN =====
+
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    Fa0/7, Fa0/8, Fa0/9
+10   EMPLOYEE                         active    Fa0/2, Fa0/3, Fa0/4, Fa0/5
+20   GUEST                            active    Fa0/3, Fa0/4, Fa0/5
+30   SERVER                           active    Fa0/2
+99   MANAGEMENT                       active    Fa0/6
+
+
+===== SHOW TRUNK =====
+
+Port        Mode         Encapsulation  Status        Native vlan
+Fa0/24      on           802.1q         trunking      1
+
+Port        Vlans allowed on trunk
+Fa0/24      10,20,30,99
+
+
+===== SHOW IP INTERFACE BRIEF =====
+
+Interface              IP-Address      OK? Method Status                Protocol
+GigabitEthernet0/0     unassigned      YES unset  up                    up
+GigabitEthernet0/0.10  10.10.10.1      YES manual up                    up
+GigabitEthernet0/0.20  10.10.20.1      YES manual up                    up
+GigabitEthernet0/0.30  10.10.30.1      YES manual up                    up
+GigabitEthernet0/0.99  10.10.99.1      YES manual up                    up
+
+
+===== SHOW IP DHCP POOL =====
+
+Pool EMPLOYEE :
+    Network size (first/next)       : 0 / 0
+    Subnet size (first/next)        : 0 / 0
+    Total addresses                 : 254
+    Leased addresses                : 4
+
+Pool GUEST :
+    Network size (first/next)       : 0 / 0
+    Subnet size (first/next)        : 0 / 0
+    Total addresses                 : 254
+    Leased addresses                : 2
+
+Pool MANAGEMENT :
+    Network size (first/next)       : 0 / 0
+    Subnet size (first/next)        : 0 / 0
+    Total addresses                 : 254
+    Leased addresses                : 1
+
+
+===== SHOW IP DHCP BINDING =====
+
+IP address       Client-ID/              Lease expiration        Type
+                 Hardware address
+10.10.10.11      0050.56AA.1111         --                     Automatic
+10.10.10.12      0050.56AA.2222         --                     Automatic
+10.10.20.11      00E0.8FAA.455B         --                     Automatic
+10.10.99.11      0050.56AA.9999         --                     Automatic
+
+
+===== SHOW RUNNING CONFIG =====
+
+interface GigabitEthernet0/0.10
+ encapsulation dot1Q 10
+ ip address 10.10.10.1 255.255.255.0
+
+interface GigabitEthernet0/0.20
+ encapsulation dot1Q 20
+ ip address 10.10.20.1 255.255.255.0
+
+interface GigabitEthernet0/0.30
+ encapsulation dot1Q 30
+ ip address 10.10.30.1 255.255.255.0
+
+interface GigabitEthernet0/0.99
+ encapsulation dot1Q 99
+ ip address 10.10.99.1 255.255.255.0

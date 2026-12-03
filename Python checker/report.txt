@@ -1,0 +1,41 @@
+=================================================================
+SMARTBRANCH 360 - PYTHON CONFIGURATION CHECKER
+=================================================================
+Generated: 2026-11-19 10:09:58
+
+SUMMARY
+-----------------------------------------------------------------
+Total checks : 23
+PASS         : 20
+ERROR        : 0
+WARNING      : 3
+
+DETAILED RESULTS
+-----------------------------------------------------------------
+[PASS] VLAN 10 (EMPLOYEE) is configured.
+[PASS] VLAN 20 (GUEST) is configured.
+[PASS] VLAN 30 (SERVER) is configured.
+[PASS] VLAN 99 (MANAGEMENT) is configured.
+[PASS] Trunk port is operating in trunking mode.
+[PASS] VLAN 10 is allowed on the trunk.
+[PASS] VLAN 20 is allowed on the trunk.
+[PASS] VLAN 30 is allowed on the trunk.
+[PASS] VLAN 99 is allowed on the trunk.
+[PASS] GigabitEthernet0/0.10 is up/up with IP 10.10.10.1.
+[PASS] GigabitEthernet0/0.20 is up/up with IP 10.10.20.1.
+[PASS] GigabitEthernet0/0.30 is up/up with IP 10.10.30.1.
+[PASS] GigabitEthernet0/0.99 is up/up with IP 10.10.99.1.
+[PASS] DHCP pool EMPLOYEE is present.
+[PASS] DHCP pool GUEST is present.
+[PASS] DHCP pool MANAGEMENT is present.
+[PASS] VLAN 10 gateway 10.10.10.1 is present.
+[PASS] VLAN 20 gateway 10.10.20.1 is present.
+[PASS] VLAN 30 gateway 10.10.30.1 is present.
+[PASS] VLAN 99 gateway 10.10.99.1 is present.
+[WARNING] Guest VLAN should be blocked from accessing the Server VLAN using an ACL.
+[WARNING] SSH access should be restricted to the Management VLAN.
+[WARNING] NAT/PAT should be configured for Internet access.
+
+=================================================================
+END OF REPORT
+=================================================================

@@ -1,0 +1,105 @@
+project:
+  name: SmartBranch 360
+  title: "Build a secure branch office network and prove it works"
+  domain:
+    - Networking
+    - Cisco Packet Tracer
+    - Python
+
+network_requirements:
+
+  - id: REQ-01
+    requirement: "Create a branch office network topology"
+    status: implemented
+
+  - id: REQ-02
+    requirement: "Configure Employee VLAN"
+    vlan: 10
+    subnet: "10.10.10.0/24"
+    gateway: "10.10.10.1"
+    status: implemented
+
+  - id: REQ-03
+    requirement: "Configure Guest VLAN"
+    vlan: 20
+    subnet: "10.10.20.0/24"
+    gateway: "10.10.20.1"
+    status: implemented
+
+  - id: REQ-04
+    requirement: "Configure Server VLAN"
+    vlan: 30
+    subnet: "10.10.30.0/24"
+    gateway: "10.10.30.1"
+    status: configured
+
+  - id: REQ-05
+    requirement: "Configure Management VLAN"
+    vlan: 99
+    subnet: "10.10.99.0/24"
+    gateway: "10.10.99.1"
+    status: implemented
+
+  - id: REQ-06
+    requirement: "Configure inter-VLAN routing using Router-on-a-Stick"
+    status: implemented
+
+  - id: REQ-07
+    requirement: "Configure DHCP for required client VLANs"
+    status: implemented
+
+  - id: REQ-08
+    requirement: "Configure a server with static IP addressing"
+    server_ip: "10.10.30.10"
+    status: configured
+
+  - id: REQ-09
+    requirement: "Provide DNS service for the branch server"
+    status: configured
+
+  - id: REQ-10
+    requirement: "Provide HTTP service on the branch server"
+    status: configured
+
+  - id: REQ-11
+    requirement: "Restrict Guest access to the Server VLAN"
+    technology: ACL
+    status: planned
+
+  - id: REQ-12
+    requirement: "Restrict SSH access to Management VLAN"
+    technology: SSH
+    status: planned
+
+  - id: REQ-13
+    requirement: "Provide Internet access using NAT/PAT"
+    technology: NAT/PAT
+    status: planned
+
+  - id: REQ-14
+    requirement: "Develop Python configuration checker"
+    status: implemented
+
+python_checker:
+  input: "show_outputs.txt"
+  output: "report.txt"
+  checks:
+    - VLAN configuration
+    - Trunk configuration
+    - Router subinterfaces
+    - DHCP pools
+    - IP addressing
+    - Security requirements
+
+testing:
+  intentional_fault_injection:
+    status: not_executed
+    reason: "Excluded from final implementation due to project time constraints."
+
+  python_checker_test:
+    status: passed
+    result:
+      total_checks: 23
+      pass: 20
+      errors: 0
+      warnings: 3
